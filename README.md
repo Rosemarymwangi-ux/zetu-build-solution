@@ -56,3 +56,7 @@ Remove `test-connection.php` before production deployment. It returns 404 when `
 **Stage 1 foundation:** database schema, initial service catalogue, application/database configuration, reusable helper and security primitives, PDO connection class, diagnostic connection test and setup documentation.
 
 **Not implemented:** public frontend pages, admin dashboard workflows, form submission handling, production deployment configuration and account provisioning. No administrator account is included; add one through a protected setup process before enabling admin access. Never put a plain-text password in the SQL dump.
+
+**Stage 2 frontend foundation:** the public stylesheets provide ZBS design tokens, responsive layout utilities, reusable section headings/buttons/cards, accessible focus states, and reduced-motion support. Shared public header/navigation includes are implemented with active-page indication, a quote call-to-action, and an accessible responsive menu. The homepage presents the published service catalogue and only published database projects. The About Us page contains the company profile, mission, vision, values, approach and workmanship commitments; other public page content remains unimplemented.
+
+The homepage construction photograph is a locally stored illustrative image sourced from [Unsplash](https://images.unsplash.com/photo-1504307651254-35680f356dfd?fit=crop&fm=jpg&w=1920&q=80). It is not presented as a ZBS project photo.
