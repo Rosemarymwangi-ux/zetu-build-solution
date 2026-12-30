@@ -1,7 +1,69 @@
 </main>
 
-<?php $footerServices = isset($services) && is_array($services) ? $services : []; ?>
-<?php $footerWhatsappNumber = preg_replace('/\D+/', '', COMPANY_WHATSAPP) ?? ''; ?>
+<?php
+$footerServices = isset($services) && is_array($services) ? $services : [];
+$footerSocialProfiles = [];
+$footerWhatsappNumber = preg_replace('/\D+/', '', COMPANY_WHATSAPP) ?? '';
+$footerSocialSettings = [
+    'facebook_url' => ['Facebook', ['facebook.com', 'www.facebook.com']],
+    'instagram_url' => ['Instagram', ['instagram.com', 'www.instagram.com']],
+    'linkedin_url' => ['LinkedIn', ['linkedin.com', 'www.linkedin.com']],
+    'youtube_url' => ['YouTube', ['youtube.com', 'www.youtube.com', 'youtu.be']],
+];
+
+try {
+    require_once dirname(__DIR__) . '/classes/Database.php';
+    require_once dirname(__DIR__) . '/classes/Service.php';
+    $footerConnection = Database::getInstance()->getConnection();
+
+    if (!isset($services) || !is_array($services)) {
+        $footerServices = Service::getPublished($footerConnection, 50);
+    }
+
+    $settingKeys = array_keys($footerSocialSettings);
+    $placeholders = [];
+    $parameters = [];
+    foreach ($settingKeys as $index => $settingKey) {
+        $placeholder = 'setting_' . $index;
+        $placeholders[] = ':' . $placeholder;
+        $parameters[$placeholder] = $settingKey;
+    }
+    $settingsStatement = $footerConnection->prepare(
+        'SELECT setting_key, setting_value
+         FROM site_settings
+         WHERE setting_key IN (' . implode(', ', $placeholders) . ')'
+    );
+    $settingsStatement->execute($parameters);
+
+    foreach ($settingsStatement->fetchAll() as $setting) {
+        $key = is_string($setting['setting_key'] ?? null) ? $setting['setting_key'] : '';
+        $profileUrl = is_string($setting['setting_value'] ?? null) ? trim($setting['setting_value']) : '';
+        if (!isset($footerSocialSettings[$key])) {
+            continue;
+        }
+
+        $profileParts = parse_url($profileUrl);
+        $allowedHosts = $footerSocialSettings[$key][1];
+        if (
+            is_array($profileParts)
+            && strtolower((string) ($profileParts['scheme'] ?? '')) === 'https'
+            && in_array(strtolower((string) ($profileParts['host'] ?? '')), $allowedHosts, true)
+            && isset($profileParts['path'])
+            && trim($profileParts['path'], '/') !== ''
+            && !isset($profileParts['user'])
+            && !isset($profileParts['pass'])
+            && !isset($profileParts['fragment'])
+        ) {
+            $footerSocialProfiles[] = [
+                'label' => $footerSocialSettings[$key][0],
+                'url' => $profileUrl,
+            ];
+        }
+    }
+} catch (PDOException | RuntimeException $exception) {
+    error_log('Footer service or social links could not be loaded: ' . $exception->getMessage());
+}
+?>
 <footer class="site-footer">
     <div class="container site-footer__main">
         <div class="site-footer__brand">
@@ -14,6 +76,13 @@
                 Construction services grounded in quality, integrity and professionalism.
                 Proudly based in Gatundu, Kiambu County.
             </p>
+            <?php if ($footerSocialProfiles !== []): ?>
+                <nav class="site-footer__social" aria-label="ZBS social media">
+                    <?php foreach ($footerSocialProfiles as $profile): ?>
+                        <a href="<?= h($profile['url']) ?>" target="_blank" rel="noopener noreferrer"><?= h($profile['label']) ?></a>
+                    <?php endforeach; ?>
+                </nav>
+            <?php endif; ?>
         </div>
 
         <div class="site-footer__column">
@@ -24,7 +93,9 @@
                 <li><a href="<?= h(url('services.php')) ?>">Services</a></li>
                 <li><a href="<?= h(url('projects.php')) ?>">Projects</a></li>
                 <li><a href="<?= h(url('gallery.php')) ?>">Gallery</a></li>
+                <li><a href="<?= h(url('testimonials.php')) ?>">Testimonials</a></li>
                 <li><a href="<?= h(url('contact.php')) ?>">Contact</a></li>
+                <li><a href="<?= h(url('request-quote.php')) ?>">Request a Quote</a></li>
             </ul>
         </div>
 
@@ -33,7 +104,16 @@
             <ul class="site-footer__links">
                 <?php if ($footerServices !== []): ?>
                     <?php foreach ($footerServices as $service): ?>
-                        <li><a href="<?= h(url('services.php')) ?>"><?= h((string) $service['name']) ?></a></li>
+                        <?php
+                        $serviceName = is_string($service['name'] ?? null) ? $service['name'] : '';
+                        $serviceSlug = is_string($service['slug'] ?? null) ? $service['slug'] : '';
+                        $serviceUrl = preg_match('/^[a-z0-9][a-z0-9-]{0,169}$/D', $serviceSlug) === 1
+                            ? 'services.php#service-' . $serviceSlug
+                            : 'services.php';
+                        ?>
+                        <?php if ($serviceName !== ''): ?>
+                            <li><a href="<?= h(url($serviceUrl)) ?>"><?= h($serviceName) ?></a></li>
+                        <?php endif; ?>
                     <?php endforeach; ?>
                 <?php else: ?>
                     <li><a href="<?= h(url('services.php')) ?>">Explore our services</a></li>
@@ -68,9 +148,11 @@
                 <a href="<?= h(url('privacy-policy.php')) ?>">Privacy Policy</a>
                 <a href="<?= h(url('cookie-policy.php')) ?>">Cookie Policy</a>
                 <a href="<?= h(url('terms.php')) ?>">Terms</a>
+                <a class="site-footer__preferences" href="<?= h(url('cookie-policy.php#cookie-preferences')) ?>" data-cookie-preferences>Cookie Preferences</a>
             </div>
         </div>
     </div>
 </footer>
+<?php require __DIR__ . '/cookie-banner.php'; ?>
 </body>
 </html>

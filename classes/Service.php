@@ -13,7 +13,7 @@ final class Service
         }
 
         $statement = $connection->prepare(
-            'SELECT name, slug, summary
+            'SELECT id, name, slug, summary, description, image_path, key_activities, customer_benefits
              FROM services
              WHERE status = :status
              ORDER BY sort_order ASC, name ASC
@@ -24,5 +24,33 @@ final class Service
         $statement->execute();
 
         return $statement->fetchAll();
+    }
+
+    public static function getPublishedById(PDO $connection, int $id): ?array
+    {
+        $statement = $connection->prepare(
+            'SELECT id, name, slug
+             FROM services
+             WHERE id = :id AND status = :status
+             LIMIT 1'
+        );
+        $statement->execute(['id' => $id, 'status' => 'published']);
+        $service = $statement->fetch();
+
+        return is_array($service) ? $service : null;
+    }
+
+    public static function findPublishedBySlug(PDO $connection, string $slug): ?array
+    {
+        $statement = $connection->prepare(
+            'SELECT id, name, slug, summary, description, image_path, key_activities, customer_benefits
+             FROM services
+             WHERE slug = :slug AND status = :status
+             LIMIT 1'
+        );
+        $statement->execute(['slug' => $slug, 'status' => 'published']);
+        $service = $statement->fetch();
+
+        return is_array($service) ? $service : null;
     }
 }

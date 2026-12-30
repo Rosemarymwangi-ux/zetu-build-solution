@@ -23,6 +23,7 @@ $expectedTables = [
     'cookie_consents',
     'newsletter_subscribers',
     'activity_logs',
+    'form_rate_limits',
 ];
 $checks = [
     'PHP is working' => true,

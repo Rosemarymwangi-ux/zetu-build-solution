@@ -448,3 +448,180 @@
         box-shadow: none;
     }
 }
+
+@media (max-width: 900px) {
+    .service-detail-card__details {
+        grid-template-columns: 1fr;
+        gap: var(--space-5);
+    }
+}
+
+@media (max-width: 768px) {
+    .services-intro__layout {
+        grid-template-columns: 1fr;
+        gap: var(--space-6);
+    }
+
+    .services-intro__copy {
+        padding-top: 0;
+    }
+
+    .services-catalogue__heading {
+        display: block;
+    }
+
+    .services-catalogue__heading .section-heading__text {
+        margin: var(--space-4) 0 0;
+    }
+
+    .services-hero {
+        min-height: 600px;
+    }
+
+    .services-hero .home-hero__title {
+        font-size: clamp(2.65rem, 8vw, 4rem);
+    }
+
+    .services-cta__inner {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-detail-card__media {
+        height: 220px;
+    }
+}
+
+@media (max-width: 480px) {
+    .services-hero {
+        min-height: 540px;
+    }
+
+    .services-hero .home-hero__title {
+        font-size: clamp(2.35rem, 10vw, 3.35rem);
+    }
+
+    .service-detail-card__quote {
+        align-self: stretch;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 1024px) {
+    .portfolio-grid,
+    .testimonial-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .portfolio-filter {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .portfolio-grid,
+    .testimonial-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-heading,
+    .gallery-heading {
+        display: block;
+    }
+
+    .portfolio-heading .section-heading__title,
+    .gallery-heading .section-heading__title {
+        margin-bottom: var(--space-5);
+    }
+
+    .portfolio-filter {
+        align-items: stretch;
+    }
+
+    .portfolio-filter label {
+        margin-bottom: 0;
+    }
+
+    .portfolio-filter select {
+        min-width: 0;
+        flex: 1 1 14rem;
+    }
+
+    .portfolio-cta__inner {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .contact-page-layout,
+    .quote-layout,
+    .project-detail-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .quote-aside {
+        position: static;
+    }
+
+    .project-image-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-map {
+        aspect-ratio: 4 / 3;
+    }
+
+    .service-detail-lists__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .site-form {
+        grid-template-columns: 1fr;
+    }
+
+    .form-field--full {
+        grid-column: auto;
+    }
+
+    .site-form__actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .site-form__actions .button {
+        width: 100%;
+    }
+
+    .portfolio-filter {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .contact-map {
+        aspect-ratio: 1 / 1;
+    }
+
+    .cookie-consent {
+        right: max(0.5rem, env(safe-area-inset-right));
+        bottom: max(0.5rem, env(safe-area-inset-bottom));
+        width: min(34rem, calc(100vw - 1rem));
+        max-height: 85svh;
+    }
+
+    .cookie-consent__actions {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .cookie-consent__actions .button,
+    .cookie-consent__customize fieldset > .button {
+        width: 100%;
+    }
+}

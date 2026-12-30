@@ -1,0 +1,11 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /actions/
+Disallow: /config/
+Disallow: /database/
+Disallow: /includes/
+Disallow: /classes/
+Disallow: /storage/
+
+# Replace this local URL with the production canonical URL when deploying.
+Sitemap: http://localhost/zetu-build-solution/sitemap.php

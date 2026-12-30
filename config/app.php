@@ -5,6 +5,11 @@ require_once __DIR__ . '/constants.php';
 
 date_default_timezone_set('Africa/Nairobi');
 
+$applicationKey = getenv('APP_KEY');
+if (!defined('APP_KEY')) {
+    define('APP_KEY', $applicationKey === false ? '' : trim($applicationKey));
+}
+
 $environment = getenv('APP_ENV');
 if ($environment === false || $environment === '') {
     $environment = 'development';
@@ -60,4 +65,34 @@ if ($configuredBaseUrl !== false && trim($configuredBaseUrl) !== '') {
 
 if (!defined('BASE_URL')) {
     define('BASE_URL', $baseUrl);
+}
+
+$configuredSiteUrl = getenv('SITE_URL');
+if ($configuredSiteUrl !== false && trim($configuredSiteUrl) !== '') {
+    $configuredSiteUrl = trim($configuredSiteUrl);
+    if (preg_match('/[\r\n]/', $configuredSiteUrl)) {
+        throw new RuntimeException('SITE_URL contains invalid characters.');
+    }
+
+    $siteUrlParts = parse_url($configuredSiteUrl);
+    if (
+        $siteUrlParts === false
+        || !isset($siteUrlParts['scheme'], $siteUrlParts['host'])
+        || !in_array(strtolower($siteUrlParts['scheme']), ['http', 'https'], true)
+        || isset($siteUrlParts['query'])
+        || isset($siteUrlParts['fragment'])
+        || isset($siteUrlParts['user'])
+        || isset($siteUrlParts['pass'])
+        || (isset($siteUrlParts['path']) && str_contains($siteUrlParts['path'], '..'))
+    ) {
+        throw new RuntimeException('SITE_URL must be an absolute HTTP(S) URL without credentials, query, or fragment.');
+    }
+
+    $siteUrl = rtrim($configuredSiteUrl, '/');
+} else {
+    $siteUrl = '';
+}
+
+if (!defined('SITE_URL')) {
+    define('SITE_URL', $siteUrl);
 }

@@ -3,18 +3,28 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/functions.php';
 require_once __DIR__ . '/meta.php';
+require_once __DIR__ . '/auth.php';
+start_secure_session();
 ?>
 <!doctype html>
 <html lang="en">
 <head>
     <?= render_meta_tags(isset($metaOptions) && is_array($metaOptions) ? $metaOptions : []) ?>
     <meta name="theme-color" content="#14283d">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= h(asset_url('css/style.css')) ?>">
     <link rel="stylesheet" href="<?= h(asset_url('css/responsive.css')) ?>">
     <script src="<?= h(asset_url('js/navigation.js')) ?>" defer></script>
+    <script src="<?= h(asset_url('js/cookie-consent.js')) ?>" defer></script>
+    <?php foreach (isset($pageStylesheets) && is_array($pageStylesheets) ? $pageStylesheets : [] as $stylesheet): ?>
+        <?php if (is_string($stylesheet) && $stylesheet !== ''): ?>
+            <link rel="stylesheet" href="<?= h(asset_url($stylesheet)) ?>">
+        <?php endif; ?>
+    <?php endforeach; ?>
+    <?php foreach (isset($pageScripts) && is_array($pageScripts) ? $pageScripts : [] as $script): ?>
+        <?php if (is_string($script) && $script !== ''): ?>
+            <script src="<?= h(asset_url($script)) ?>" defer></script>
+        <?php endif; ?>
+    <?php endforeach; ?>
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
