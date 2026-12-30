@@ -40,6 +40,12 @@ require __DIR__ . '/includes/header.php';
                         <td>Up to 180 days</td>
                         <td>Essential</td>
                     </tr>
+                    <tr>
+                        <th scope="row">zbs_newsletter_unsubscribe</th>
+                        <td>Secure, HttpOnly token that lets the subscribing browser withdraw its newsletter subscription.</td>
+                        <td>Up to one year</td>
+                        <td>Essential for the requested subscription</td>
+                    </tr>
                 </tbody>
             </table>
         </div>
@@ -73,7 +79,7 @@ require __DIR__ . '/includes/header.php';
         <h2>Contact</h2>
         <p>
             For questions about this policy or your information, contact ZBS on
-            <a href="tel:+254729802256"><?= h(COMPANY_PHONE) ?></a> or use the
+            <a href="tel:<?= h(preg_replace('/[^+0-9]/', '', site_setting('company_phone', COMPANY_PHONE)) ?? '') ?>"><?= h(site_setting('company_phone', COMPANY_PHONE)) ?></a> or use the
             <a class="text-link" href="<?= h(url('contact.php')) ?>">Contact page</a>.
         </p>
     </div>

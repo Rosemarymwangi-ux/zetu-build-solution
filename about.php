@@ -82,7 +82,7 @@ require __DIR__ . '/includes/header.php';
                 work carefully, act transparently and remain accountable for our part in the
                 process.
             </p>
-            <p class="about-story__signature">Zetu Build Solutions <span>·</span> <?= h(APP_TAGLINE) ?></p>
+            <p class="about-story__signature"><?= h(site_setting('company_name', APP_NAME)) ?> <span>·</span> <?= h(site_setting('company_tagline', APP_TAGLINE)) ?></p>
         </div>
     </div>
 </section>

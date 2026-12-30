@@ -5,6 +5,8 @@ require_once __DIR__ . '/functions.php';
 
 $scriptPath = isset($_SERVER['SCRIPT_NAME']) ? (string) parse_url((string) $_SERVER['SCRIPT_NAME'], PHP_URL_PATH) : '';
 $currentPage = strtolower(basename($scriptPath));
+$navigationCompanyName = site_setting('company_name', APP_NAME);
+$navigationTagline = site_setting('company_tagline', APP_TAGLINE);
 $activePage = [
     'service-details.php' => 'services.php',
     'project-details.php' => 'projects.php',
@@ -20,11 +22,11 @@ $navigationItems = [
 ?>
 <header class="site-header">
     <div class="site-header__inner container-wide">
-        <a class="site-brand" href="<?= h(url('index.php')) ?>" aria-label="<?= h(APP_NAME) ?> home">
+        <a class="site-brand" href="<?= h(url('index.php')) ?>" aria-label="<?= h($navigationCompanyName) ?> home">
             <span class="site-brand__mark" aria-hidden="true">ZBS</span>
             <span class="site-brand__copy">
-                <span class="site-brand__name"><?= h(APP_NAME) ?></span>
-                <span class="site-brand__tagline"><?= h(APP_TAGLINE) ?></span>
+                <span class="site-brand__name"><?= h($navigationCompanyName) ?></span>
+                <span class="site-brand__tagline"><?= h($navigationTagline) ?></span>
             </span>
         </a>
 

@@ -23,11 +23,14 @@ require __DIR__ . '/includes/header.php';
             Contact forms may collect your name, email address, telephone number, subject and message.
             Quotation forms may also collect project location, service, project type, optional budget
             and preferred start date, project description and additional requirements.
+            If you subscribe to construction updates, your email address and subscription status are
+            stored. Subscription requires a separate affirmative consent.
         </p>
 
         <h2>How information is used</h2>
         <ul>
             <li>To review and respond to your enquiry or quotation request.</li>
+            <li>To record and manage newsletter subscriptions when you opt in.</li>
             <li>To discuss the construction work and project details you ask about.</li>
             <li>To protect forms from automated abuse and preserve your cookie choices.</li>
         </ul>
@@ -35,7 +38,9 @@ require __DIR__ . '/includes/header.php';
         <h2>Cookies and technical identifiers</h2>
         <p>
             The site uses an essential session cookie for form security and an essential preference
-            cookie to remember your cookie choices. A short-lived HMAC-derived identifier is used for
+            cookie to remember your cookie choices. Newsletter subscribers also receive a secure,
+            HttpOnly browser token used only to manage an unsubscribe request from that browser. It
+            expires after one year. A short-lived HMAC-derived identifier is used for
             form rate limiting; the rate-limit table does not store the raw IP address. See our
             <a class="text-link" href="<?= h(url('cookie-policy.php')) ?>">Cookie Policy</a> or
             <a class="text-link" href="<?= h(url('cookie-policy.php#cookie-preferences')) ?>" data-cookie-preferences>change your cookie preferences</a>.
@@ -56,12 +61,17 @@ require __DIR__ . '/includes/header.php';
             be limited to people authorized to handle those records. Do not include passwords,
             financial account credentials or other sensitive information in a public form.
         </p>
+        <p>
+            Newsletter subscriptions can be withdrawn using the unsubscribe control in the footer
+            from the browser used to subscribe. This website currently has no email delivery service
+            configured, so it does not send newsletter messages or confirmation emails.
+        </p>
 
         <h2>Your choices and requests</h2>
         <p>
             You may ask ZBS to access, correct or delete personal information, or raise a privacy
             concern, subject to applicable law and reasonable verification. Contact ZBS at
-            <a href="tel:+254729802256"><?= h(COMPANY_PHONE) ?></a> or through the
+            <a href="tel:<?= h(preg_replace('/[^+0-9]/', '', site_setting('company_phone', COMPANY_PHONE)) ?? '') ?>"><?= h(site_setting('company_phone', COMPANY_PHONE)) ?></a> or through the
             <a class="text-link" href="<?= h(url('contact.php')) ?>">Contact page</a>.
             You may also contact Kenya’s Office of the Data Protection Commissioner where appropriate.
         </p>

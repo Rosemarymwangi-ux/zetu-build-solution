@@ -1,4 +1,9 @@
 <?php
+require_once __DIR__ . '/includes/functions.php';
+
+$contactPhone = site_setting('company_phone', COMPANY_PHONE);
+$contactWhatsapp = preg_replace('/\D+/', '', site_setting('company_whatsapp', COMPANY_WHATSAPP)) ?? '';
+$contactLocation = site_setting('company_address', site_setting('company_location', COMPANY_LOCATION));
 $metaOptions = [
     'title' => 'Contact ZBS',
     'description' => 'Contact Zetu Build Solutions in Gatundu, Kiambu County, about construction services and project enquiries.',
@@ -26,14 +31,14 @@ require __DIR__ . '/includes/header.php';
     <?php endif; ?>
     <div class="home-hero__shade" aria-hidden="true"></div>
     <div class="container home-hero__content">
-        <p class="home-hero__eyebrow"><span>Contact ZBS</span><span class="home-hero__separator" aria-hidden="true">·</span><span>Gatundu, Kenya</span></p>
+        <p class="home-hero__eyebrow"><span>Contact ZBS</span><span class="home-hero__separator" aria-hidden="true">·</span><span><?= h($contactLocation) ?></span></p>
         <h1 class="home-hero__title" id="contact-hero-title">Let’s talk about <span>what you’re building.</span></h1>
         <p class="home-hero__intro">
             Get in touch with Zetu Build Solutions to discuss your construction needs or project enquiry.
         </p>
         <div class="home-hero__actions">
             <a class="button button--primary button--large" href="#contact-form">Send an enquiry</a>
-            <a class="button button--outline-light button--large" href="https://wa.me/254729802256">Message us on WhatsApp</a>
+            <a class="button button--outline-light button--large" href="https://wa.me/<?= h($contactWhatsapp) ?>">Message us on WhatsApp</a>
         </div>
     </div>
 </section>
@@ -53,21 +58,21 @@ require __DIR__ . '/includes/header.php';
                     <span class="contact-information__icon" aria-hidden="true">01</span>
                     <div>
                         <h3>Call us</h3>
-                        <a href="tel:+254729802256"><?= h(COMPANY_PHONE) ?></a>
+                        <a href="tel:<?= h(preg_replace('/[^+0-9]/', '', $contactPhone) ?? '') ?>"><?= h($contactPhone) ?></a>
                     </div>
                 </article>
                 <article class="contact-information__item">
                     <span class="contact-information__icon" aria-hidden="true">02</span>
                     <div>
                         <h3>WhatsApp</h3>
-                        <a href="https://wa.me/254729802256">Chat with ZBS</a>
+                        <a href="https://wa.me/<?= h($contactWhatsapp) ?>">Chat with ZBS</a>
                     </div>
                 </article>
                 <article class="contact-information__item">
                     <span class="contact-information__icon" aria-hidden="true">03</span>
                     <div>
                         <h3>Location</h3>
-                        <p><?= h(COMPANY_LOCATION) ?></p>
+                        <p><?= h($contactLocation) ?></p>
                     </div>
                 </article>
             </div>
@@ -75,7 +80,7 @@ require __DIR__ . '/includes/header.php';
             <div class="contact-page-whatsapp">
                 <p class="eyebrow">Prefer a direct message?</p>
                 <p>Start a WhatsApp conversation with our team.</p>
-                <a class="button button--secondary" href="https://wa.me/254729802256?text=Hello%20ZBS%2C%20I%20would%20like%20to%20make%20a%20construction%20enquiry.">
+                <a class="button button--secondary" href="https://wa.me/<?= h($contactWhatsapp) ?>?text=Hello%20ZBS%2C%20I%20would%20like%20to%20make%20a%20construction%20enquiry.">
                     Message us on WhatsApp <span aria-hidden="true">→</span>
                 </a>
             </div>

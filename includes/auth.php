@@ -23,17 +23,13 @@ function start_secure_session(): void
     ini_set('session.use_strict_mode', '1');
     ini_set('session.cookie_httponly', '1');
 
-    $basePath = parse_url(BASE_URL, PHP_URL_PATH);
-    $cookiePath = is_string($basePath) && $basePath !== ''
-        ? rtrim($basePath, '/') . '/'
-        : '/';
     $isHttps = isset($_SERVER['HTTPS'])
         && $_SERVER['HTTPS'] !== ''
         && $_SERVER['HTTPS'] !== '0'
         && strtolower((string) $_SERVER['HTTPS']) !== 'off';
     session_set_cookie_params([
         'lifetime' => 0,
-        'path' => $cookiePath,
+        'path' => '/',
         'secure' => $isHttps,
         'httponly' => true,
         'samesite' => 'Lax',
@@ -79,6 +75,9 @@ function current_admin_id(): ?int
 
 function require_authentication(): void
 {
+    header('Cache-Control: no-store, private');
+    header('Pragma: no-cache');
+
     if (!is_authenticated()) {
         header('Location: ' . url('admin/login.php'));
         exit;
@@ -314,7 +313,7 @@ function admin_login_attempt_allowed(PDO $connection, string $email): bool
 
         $connection->commit();
         return $allowed;
-    } catch (PDOException | RuntimeException $exception) {
+    } catch (Throwable $exception) {
         if ($connection->inTransaction()) {
             $connection->rollBack();
         }

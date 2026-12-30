@@ -42,7 +42,12 @@ $projectImageUrl = static function (?string $path): ?string {
 
     return is_file($filePath) ? url($assetPath) : null;
 };
-$whatsappNumber = preg_replace('/\D+/', '', COMPANY_WHATSAPP) ?? '';
+$companyName = site_setting('company_name', APP_NAME);
+$companyTagline = site_setting('company_tagline', APP_TAGLINE);
+$companyPhone = site_setting('company_phone', COMPANY_PHONE);
+$companyWhatsapp = site_setting('company_whatsapp', COMPANY_WHATSAPP);
+$companyLocation = site_setting('company_location', COMPANY_LOCATION);
+$whatsappNumber = preg_replace('/\D+/', '', $companyWhatsapp) ?? '';
 
 $metaOptions = [
     'title' => 'Home',
@@ -58,9 +63,9 @@ require __DIR__ . '/includes/header.php';
     <div class="home-hero__shade" aria-hidden="true"></div>
     <div class="container home-hero__content">
         <p class="home-hero__eyebrow">
-            <span>Zetu Build Solutions</span>
+            <span><?= h($companyName) ?></span>
             <span class="home-hero__separator" aria-hidden="true">·</span>
-            <span>Gatundu, Kenya</span>
+            <span><?= h($companyLocation) ?></span>
         </p>
         <h1 class="home-hero__title" id="home-hero-title">
             Building Your Vision.<br>
@@ -76,7 +81,7 @@ require __DIR__ . '/includes/header.php';
         </div>
         <div class="home-hero__signature">
             <span class="home-hero__signature-line" aria-hidden="true"></span>
-            <span><?= h(APP_TAGLINE) ?></span>
+            <span><?= h($companyTagline) ?></span>
         </div>
     </div>
     <a class="home-hero__scroll" href="#company-introduction" aria-label="Scroll to company introduction">
@@ -292,9 +297,9 @@ require __DIR__ . '/includes/header.php';
             <a class="text-link" href="<?= h(url('contact.php')) ?>">Visit our contact page <span aria-hidden="true">→</span></a>
         </div>
         <div class="home-contact__details">
-            <a class="contact-detail" href="tel:+254729802256">
+            <a class="contact-detail" href="tel:<?= h(preg_replace('/[^+0-9]/', '', $companyPhone) ?? '') ?>">
                 <span class="contact-detail__label">Call us</span>
-                <span class="contact-detail__value"><?= h(COMPANY_PHONE) ?></span>
+                <span class="contact-detail__value"><?= h($companyPhone) ?></span>
                 <span class="contact-detail__hint">Speak with our team</span>
             </a>
             <a class="contact-detail" href="https://wa.me/<?= h($whatsappNumber) ?>">
@@ -304,12 +309,12 @@ require __DIR__ . '/includes/header.php';
             </a>
             <a
                 class="contact-detail"
-                href="https://www.google.com/maps/search/?api=1&amp;query=Gatundu%2C%20Kiambu%20County%2C%20Kenya"
+                href="https://www.google.com/maps/search/?api=1&amp;query=<?= h(rawurlencode($companyLocation)) ?>"
                 target="_blank"
                 rel="noopener noreferrer"
             >
                 <span class="contact-detail__label">Our location</span>
-                <span class="contact-detail__value"><?= h(COMPANY_LOCATION) ?></span>
+                <span class="contact-detail__value"><?= h($companyLocation) ?></span>
                 <span class="contact-detail__hint">View area on map <span aria-hidden="true">↗</span></span>
             </a>
         </div>

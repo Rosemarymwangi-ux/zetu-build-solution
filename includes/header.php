@@ -4,6 +4,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/functions.php';
 require_once __DIR__ . '/meta.php';
 require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/flash-messages.php';
 start_secure_session();
 ?>
 <!doctype html>
@@ -30,3 +31,7 @@ start_secure_session();
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <?php require __DIR__ . '/navbar.php'; ?>
     <main id="main-content">
+        <?php $globalFlashMessages = render_flash_messages(); ?>
+        <?php if ($globalFlashMessages !== ''): ?>
+            <div class="container flash-messages" aria-live="polite"><?= $globalFlashMessages ?></div>
+        <?php endif; ?>

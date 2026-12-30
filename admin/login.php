@@ -6,6 +6,9 @@ require_once dirname(__DIR__) . '/includes/auth.php';
 require_once dirname(__DIR__) . '/includes/csrf.php';
 require_once dirname(__DIR__) . '/includes/form-helpers.php';
 
+header('Cache-Control: no-store, private');
+header('Pragma: no-cache');
+
 if (is_authenticated()) {
     require_authentication();
     header('Location: ' . url('admin/index.php'), true, 303);

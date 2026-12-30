@@ -48,7 +48,8 @@ If the database was imported before administrator sign-in rate limiting, import
 
 `config/database.php` reads `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` and `DB_PASSWORD` from the process environment. Local XAMPP defaults are `127.0.0.1`, `3306`, `zbs_database`, `root` and an empty password. If your local values differ, set these variables in the Windows environment before starting XAMPP/Apache, or configure them in Apache's server configuration and restart Apache. Production must use a dedicated database account and credentials supplied outside source control; do not commit secrets.
 
-The contact and quote forms also require a private `APP_KEY` containing at least 32 characters.
+Contact/quote form rate limiting, administrator login throttling, and first-admin provisioning
+require a private `APP_KEY` containing at least 32 characters.
 Generate a 64-character hexadecimal key with PHP:
 
 ```text

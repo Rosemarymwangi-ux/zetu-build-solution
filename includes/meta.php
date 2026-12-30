@@ -5,12 +5,16 @@ require_once __DIR__ . '/functions.php';
 
 function render_meta_tags(array $options = []): string
 {
+    $companyName = site_setting('company_name', APP_NAME);
+    $companyTagline = site_setting('company_tagline', APP_TAGLINE);
+    $companyLocation = site_setting('company_location', COMPANY_LOCATION);
+    $companyPhone = site_setting('company_phone', COMPANY_PHONE);
     $title = isset($options['title']) && is_string($options['title']) && $options['title'] !== ''
-        ? $options['title'] . ' | ' . APP_NAME
-        : APP_NAME . ' - ' . APP_TAGLINE;
+        ? $options['title'] . ' | ' . $companyName
+        : $companyName . ' - ' . $companyTagline;
     $description = isset($options['description']) && is_string($options['description'])
         ? $options['description']
-        : APP_NAME . ' - ' . APP_TAGLINE . ', based in ' . COMPANY_LOCATION . '.';
+        : site_setting('site_description', $companyName . ' - ' . $companyTagline . ', based in ' . $companyLocation . '.');
     $currentPage = basename((string) ($_SERVER['SCRIPT_NAME'] ?? 'index.php'));
     $canonicalPath = isset($options['canonical']) && is_string($options['canonical'])
         ? $options['canonical']
@@ -28,7 +32,7 @@ function render_meta_tags(array $options = []): string
         . '<meta name="description" content="' . h($description) . '">' . PHP_EOL
         . '<meta name="robots" content="' . h($robots) . '">' . PHP_EOL
         . '<link rel="canonical" href="' . h($canonical) . '">' . PHP_EOL
-        . '<meta property="og:site_name" content="' . h(APP_NAME) . '">' . PHP_EOL
+        . '<meta property="og:site_name" content="' . h($companyName) . '">' . PHP_EOL
         . '<meta property="og:locale" content="en_KE">' . PHP_EOL
         . '<meta property="og:type" content="website">' . PHP_EOL
         . '<meta property="og:title" content="' . h($title) . '">' . PHP_EOL
@@ -48,10 +52,10 @@ function render_meta_tags(array $options = []): string
         $businessData = [
             '@context' => 'https://schema.org',
             '@type' => 'HomeAndConstructionBusiness',
-            'name' => APP_NAME,
+            'name' => $companyName,
             'description' => $description,
             'url' => $canonical,
-            'telephone' => COMPANY_PHONE,
+            'telephone' => $companyPhone,
             'address' => [
                 '@type' => 'PostalAddress',
                 'addressLocality' => 'Gatundu',

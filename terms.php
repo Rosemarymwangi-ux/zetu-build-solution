@@ -43,7 +43,7 @@ require __DIR__ . '/includes/header.php';
         <p>
             Questions about these terms can be sent through the
             <a class="text-link" href="<?= h(url('contact.php')) ?>">Contact page</a> or by calling
-            <a href="tel:+254729802256"><?= h(COMPANY_PHONE) ?></a>.
+            <a href="tel:<?= h(preg_replace('/[^+0-9]/', '', site_setting('company_phone', COMPANY_PHONE)) ?? '') ?>"><?= h(site_setting('company_phone', COMPANY_PHONE)) ?></a>.
         </p>
     </div>
 </section>

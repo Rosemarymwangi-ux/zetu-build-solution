@@ -107,3 +107,34 @@ function local_asset_path(?string $path): ?string
     $absolutePath = dirname(__DIR__) . '/assets/' . $relativePath;
     return is_file($absolutePath) ? $relativePath : null;
 }
+
+function site_setting(string $key, ?string $default = null): string
+{
+    static $settings = null;
+    if ($settings === null) {
+        $settings = [];
+        try {
+            require_once dirname(__DIR__) . '/classes/Database.php';
+            $statement = Database::getInstance()->getConnection()->query(
+                'SELECT setting_key, setting_value FROM site_settings'
+            );
+            foreach ($statement->fetchAll(PDO::FETCH_ASSOC) as $setting) {
+                if (
+                    is_string($setting['setting_key'] ?? null)
+                    && is_string($setting['setting_value'] ?? null)
+                ) {
+                    $settings[$setting['setting_key']] = $setting['setting_value'];
+                }
+            }
+        } catch (PDOException | RuntimeException $exception) {
+            error_log('Site settings could not be loaded: ' . $exception->getMessage());
+        }
+    }
+
+    $value = $settings[$key] ?? null;
+    if (is_string($value) && trim($value) !== '') {
+        return trim($value);
+    }
+
+    return $default ?? '';
+}

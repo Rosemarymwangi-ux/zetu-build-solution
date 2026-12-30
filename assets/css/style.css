@@ -1368,6 +1368,90 @@ p {
     line-height: 1.7;
 }
 
+.site-footer__newsletter {
+    display: grid;
+    gap: 0.65rem;
+    max-width: 320px;
+    margin-top: var(--space-5);
+}
+
+.site-footer__newsletter > label:first-of-type {
+    color: var(--color-white);
+    font-size: 0.82rem;
+    font-weight: 750;
+}
+
+.site-footer__newsletter-row {
+    display: flex;
+    gap: 0.45rem;
+}
+
+.site-footer__newsletter-row input {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.65rem;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: var(--radius-sm);
+    color: var(--color-navy);
+    background: var(--color-white);
+    font: inherit;
+}
+
+.site-footer__newsletter-row button {
+    flex: 0 0 auto;
+    min-height: 2.65rem;
+    padding: 0.55rem 0.75rem;
+    border: 0;
+    border-radius: var(--radius-sm);
+    color: var(--color-navy-dark);
+    background: var(--color-gold);
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.site-footer__newsletter-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    color: rgba(255, 255, 255, 0.73);
+    font-size: 0.72rem;
+    line-height: 1.5;
+}
+
+.site-footer__newsletter-consent input {
+    flex: 0 0 auto;
+    width: 1rem;
+    height: 1rem;
+    margin: 0.08rem 0 0;
+    accent-color: var(--color-gold);
+}
+
+.site-footer__form-trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.site-footer__newsletter-unsubscribe {
+    margin-top: 0.55rem;
+}
+
+.site-footer__newsletter-unsubscribe button {
+    padding: 0;
+    border: 0;
+    color: var(--color-gold-light);
+    background: transparent;
+    font: inherit;
+    font-size: 0.72rem;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
 .site-footer__title {
     margin-bottom: var(--space-5);
     color: var(--color-white);
@@ -1468,7 +1552,8 @@ p {
 }
 
 .site-footer__social a:hover,
-.site-footer__preferences:hover {
+.site-footer__preferences:hover,
+.site-footer__newsletter-unsubscribe button:hover {
     color: var(--color-white);
 }
 
